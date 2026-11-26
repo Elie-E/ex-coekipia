@@ -15,21 +15,11 @@ app.get('/health', (c) => {
 });
 
 app.get('/', (c) => {
-  return c.json(products);
+  return c.json({ message: 'API' });
 });
 
-app.get('/products', (c) => {
-  const results = filterAndSort(
-    products,
-    'category',
-    'Bivouac',
-    'price',
-    'asc',
-  );
-
-  return c.json(results);
-});
-
+// register products routes
+app.route('/api/products', productRoutes);
 
 serve({
   fetch: app.fetch,
