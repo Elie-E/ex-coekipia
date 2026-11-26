@@ -11,20 +11,20 @@ productRoutes.get('/', (c) => {
   return c.json(products);
 });
 
-// productRoutes.post(
-//   '/search',
-//   zValidator('json', productSearchSchema, (result, c) => {
-//     if (!result.success) {
-//       return c.json({
-//         error: 'Invalid search criteria',
-//       }, 400);
-//     }
-//   }),
-//   (c) => {
-//     const options = c.req.valid('json');
+productRoutes.post(
+  '/search',
+  zValidator('json', productSearchSchema, (result, c) => {
+    if (!result.success) {
+      return c.json({
+        error: 'Invalid search criteria',
+      }, 400);
+    }
+  }),
+  (c) => {
+    const options = c.req.valid('json');
 
-//     const result = filterAndSort(products, options);
+    const result = filterAndSort(products, options);
 
-//     return c.json(result);
-//   },
-// );
+    return c.json(result);
+  },
+);
